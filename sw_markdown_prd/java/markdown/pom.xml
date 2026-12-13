@@ -8,6 +8,7 @@
   <groupId>com.fvh.sw.markdown</groupId>
   <artifactId>markdown</artifactId>
   <version>1.0-SNAPSHOT</version>
+  <packaging>bundle</packaging>
 
   <name>markdown</name>
 
@@ -43,8 +44,6 @@
   </dependencies>
 
   <build>
-    <pluginManagement><!-- lock down plugins versions to avoid using Maven defaults (may be moved to
-      parent pom) -->
       <plugins>
         <!-- clean lifecycle, see
         https://maven.apache.org/ref/current/maven-core/lifecycles.html#clean_Lifecycle -->
@@ -53,10 +52,50 @@
           <version>3.1.0</version>
         </plugin>
         <!-- default lifecycle, jar packaging: see
-        https://maven.apache.org/ref/current/maven-core/default-bindings.html#Plugin_bindings_for_jar_packaging -->
+        https://maven.apache.org/ref/current/maven-core/default-bindings.html#Plugin_bindings_for_jar_packaging   -->
         <plugin>
           <artifactId>maven-resources-plugin</artifactId>
           <version>3.0.2</version>
+          <executions>
+            <execution>
+              <id>copy-bundle-to-product-libs</id>
+              <phase>package</phase>
+              <goals>
+                <goal>copy-resources</goal>
+              </goals>
+              <configuration>
+                <outputDirectory>${project.basedir}${file.separator}..${file.separator}..${file.separator}libs</outputDirectory>
+                <overwrite>true</overwrite>
+                <resources>
+                  <resource>
+                    <directory>${project.build.directory}</directory>
+                    <filtering>false</filtering>
+                    <includes>
+                      <include>${project.build.finalName}.jar</include>
+                    </includes>
+                  </resource>
+                </resources>
+              </configuration>
+            </execution>
+          </executions>
+        </plugin>
+        <plugin>
+          <artifactId>maven-dependency-plugin</artifactId>
+          <version>3.11.0</version>
+          <executions>
+            <execution>
+              <id>copy-commonmark-to-product-libs</id>
+              <phase>package</phase>
+              <goals>
+                <goal>copy-dependencies</goal>
+              </goals>
+              <configuration>
+                <includeGroupIds>org.commonmark</includeGroupIds>
+                <includeArtifactIds>commonmark</includeArtifactIds>
+                <outputDirectory>${project.basedir}${file.separator}..${file.separator}..${file.separator}libs</outputDirectory>
+              </configuration>
+            </execution>
+          </executions>
         </plugin>
         <plugin>
           <artifactId>maven-compiler-plugin</artifactId>
@@ -102,39 +141,14 @@
               <Export-Package>com.fvh.sw.markdown</Export-Package>
               <Import-Package>
                 com.gesmallworld.magik.interop;version="[1.0,2)",
-                com.gesmallworld.magik.commons.interop.annotations;version="[1.0,2)"
+                com.gesmallworld.magik.commons.interop.annotations;version="[1.0,2)",
+                org.commonmark.node,
+                org.commonmark.parser,
+                org.commonmark.renderer.markdown
               </Import-Package>
             </instructions>
           </configuration>
         </plugin>
-      </plugins>
-    </pluginManagement>
-    <plugins>
-      <plugin>
-        <artifactId>maven-resources-plugin</artifactId>
-        <executions>
-          <execution>
-            <id>copy-jar-to-product-libs</id>
-            <phase>package</phase>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <configuration>
-              <outputDirectory>${project.basedir}${file.separator}..${file.separator}..${file.separator}libs</outputDirectory>
-              <overwrite>true</overwrite>
-              <resources>
-                <resource>
-                  <directory>${project.build.directory}</directory>
-                  <filtering>false</filtering>
-                  <includes>
-                    <include>${project.build.finalName}.jar</include>
-                  </includes>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
     </plugins>
   </build>
 </project>

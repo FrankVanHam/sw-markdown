@@ -20,7 +20,8 @@ The module requires the `com.fvh.sw.markdown.markdown` Java bundle, which provid
 
 
 # building the Java product
-- Run `mvn package` in `sw_markdown_prd\java\markdown` to build the JAR and copy it to `sw_markdown_prd\libs`.
+- Run `build.bat` in `sw_markdown_prd\java\markdown` to build the JAR and copy it and the CommonMark JAR into `sw_markdown_prd\libs`.
+- Keep the trailing `*` in the bundle plugin's `Import-Package` instruction so required Java package imports are also detected automatically.
 - Install the exact java version required for the Smallworld product you are planning to support
     - Update the maven.compiler.source and target accordingly
 - Make sure JAVA_HOME is set and java is executable for the prompt
