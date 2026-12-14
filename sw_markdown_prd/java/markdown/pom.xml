@@ -36,6 +36,11 @@
       <version>0.33.0</version>
     </dependency>
     <dependency>
+      <groupId>org.commonmark</groupId>
+      <artifactId>commonmark-ext-github</artifactId>
+      <version>0.33.0</version>
+    </dependency>
+    <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
       <version>4.11</version>
@@ -84,14 +89,14 @@
           <version>3.11.0</version>
           <executions>
             <execution>
-              <id>copy-commonmark-to-product-libs</id>
+              <id>copy-commonmark-dependencies-to-product-libs</id>
               <phase>package</phase>
               <goals>
                 <goal>copy-dependencies</goal>
               </goals>
               <configuration>
-                <includeGroupIds>org.commonmark</includeGroupIds>
-                <includeArtifactIds>commonmark</includeArtifactIds>
+                <includeGroupIds>org.commonmark,org.nibor.autolink</includeGroupIds>
+                <includeScope>runtime</includeScope>
                 <outputDirectory>${project.basedir}${file.separator}..${file.separator}..${file.separator}libs</outputDirectory>
               </configuration>
             </execution>
@@ -144,7 +149,8 @@
                 com.gesmallworld.magik.commons.interop.annotations;version="[1.0,2)",
                 org.commonmark.node,
                 org.commonmark.parser,
-                org.commonmark.renderer.markdown
+                org.commonmark.renderer.markdown,
+                *
               </Import-Package>
             </instructions>
           </configuration>

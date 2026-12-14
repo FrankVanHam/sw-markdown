@@ -5,6 +5,7 @@ import com.gesmallworld.magik.commons.interop.annotations.MagikExemplar;
 import com.gesmallworld.magik.commons.interop.annotations.MagikMethod;
 import com.gesmallworld.magik.commons.interop.annotations.Name;
 import com.gesmallworld.magik.interop.MagikInteropUtils;
+import org.commonmark.ext.github.GitHubExtensions;
 import org.commonmark.node.Document;
 import org.commonmark.parser.Parser;
 
@@ -13,7 +14,7 @@ public class MDParser {
     private final Parser _parser;
 
     public MDParser() {
-        _parser = Parser.builder().build();
+        _parser = Parser.builder().extensions(GitHubExtensions.create()).build();
     }
 
     @ExemplarInstance

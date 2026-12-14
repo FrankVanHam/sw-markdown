@@ -19,3 +19,4 @@ buildNumber.properties
 *.txt~
 *.magik~
 *.def~
+load.magik

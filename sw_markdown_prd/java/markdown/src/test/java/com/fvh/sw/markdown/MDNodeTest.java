@@ -39,7 +39,11 @@ public class MDNodeTest {
                 MDHtmlInline.class, MDImage.class, MDIndentedCodeBlock.class, MDLink.class,
                 MDLinkReferenceDefinition.class, MDListItem.class, MDOrderedList.class,
                 MDParagraph.class, MDSoftLineBreak.class, MDStrongEmphasis.class,
-                MDThematicBreak.class);
+                MDThematicBreak.class, MDTableBlock.class, MDTableBody.class,
+                MDTableHead.class, MDTableRow.class, MDTableCell.class,
+                MDStrikethrough.class, MDTaskListItemMarker.class, MDAlert.class,
+                MDAlertTitle.class, MDFootnoteDefinition.class, MDFootnoteReference.class,
+                MDInlineFootnote.class);
 
         for (Class<? extends MDNode> wrapper : wrappers) {
             for (Method operation : MDNode.class.getDeclaredMethods()) {

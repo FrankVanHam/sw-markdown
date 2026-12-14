@@ -1,6 +1,18 @@
 package com.fvh.sw.markdown;
 
 import com.gesmallworld.magik.interop.MagikInteropUtils;
+import org.commonmark.ext.footnotes.FootnoteDefinition;
+import org.commonmark.ext.footnotes.FootnoteReference;
+import org.commonmark.ext.footnotes.InlineFootnote;
+import org.commonmark.ext.gfm.alerts.Alert;
+import org.commonmark.ext.gfm.alerts.AlertTitle;
+import org.commonmark.ext.gfm.strikethrough.Strikethrough;
+import org.commonmark.ext.gfm.tables.TableBlock;
+import org.commonmark.ext.gfm.tables.TableBody;
+import org.commonmark.ext.gfm.tables.TableCell;
+import org.commonmark.ext.gfm.tables.TableHead;
+import org.commonmark.ext.gfm.tables.TableRow;
+import org.commonmark.ext.task.list.items.TaskListItemMarker;
 import org.commonmark.node.*;
 
 public class MDNode {
@@ -119,6 +131,18 @@ public class MDNode {
         if (node instanceof SoftLineBreak) return new MDSoftLineBreak((SoftLineBreak) node);
         if (node instanceof StrongEmphasis) return new MDStrongEmphasis((StrongEmphasis) node);
         if (node instanceof ThematicBreak) return new MDThematicBreak((ThematicBreak) node);
+        if (node instanceof TableBlock) return new MDTableBlock((TableBlock) node);
+        if (node instanceof TableBody) return new MDTableBody((TableBody) node);
+        if (node instanceof TableCell) return new MDTableCell((TableCell) node);
+        if (node instanceof TableHead) return new MDTableHead((TableHead) node);
+        if (node instanceof TableRow) return new MDTableRow((TableRow) node);
+        if (node instanceof Strikethrough) return new MDStrikethrough((Strikethrough) node);
+        if (node instanceof TaskListItemMarker) return new MDTaskListItemMarker((TaskListItemMarker) node);
+        if (node instanceof Alert) return new MDAlert((Alert) node);
+        if (node instanceof AlertTitle) return new MDAlertTitle((AlertTitle) node);
+        if (node instanceof FootnoteDefinition) return new MDFootnoteDefinition((FootnoteDefinition) node);
+        if (node instanceof FootnoteReference) return new MDFootnoteReference((FootnoteReference) node);
+        if (node instanceof InlineFootnote) return new MDInlineFootnote((InlineFootnote) node);
         return new MDGenericNode(node);
     }
 }

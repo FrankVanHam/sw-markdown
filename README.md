@@ -15,8 +15,8 @@ by `getNode()`:
 
 - Navigation: `get_next()`, `get_previous()`, `get_first_child()`,
   `get_last_child()`, and `get_parent()`. Missing nodes return `_unset`.
-  Results use a type-specific wrapper for each built-in CommonMark node;
-  extension nodes use a generic `md_node` wrapper with the same tree API.
+  Results use type-specific wrappers for built-in and supported GitHub extension
+  nodes; other extension nodes use a generic `md_node` wrapper.
   Wrappers reference the existing nodes, not copies; navigation may create a
   new wrapper for the same underlying node.
 - Editing: `append_child(node)`, `prepend_child(node)`, `insert_after(node)`,
@@ -42,12 +42,31 @@ Visitors and source spans are not exposed.
 `md_markdown_renderer.new().render(document)` renders an `md_document` as a Magik string.
 Rendering produces equivalent Markdown but may normalize its formatting.
 
+The parser and renderer enable the CommonMark GitHub preset by default:
+tables, strikethrough, autolinks, task-list items, alerts, and footnotes.
+Autolinks are represented by `md_link`. Footnote references and definitions
+are enabled; inline-footnote parsing is not enabled by this preset.
+
+Extension exemplars are `md_table_block`, `md_table_head`, `md_table_body`,
+`md_table_row`, `md_table_cell`, `md_strikethrough`,
+`md_task_list_item_marker`, `md_alert`, `md_alert_title`,
+`md_footnote_definition`, `md_footnote_reference`, and `md_inline_footnote`.
+Use `new()` except for `md_strikethrough.new(delimiter)`,
+`md_task_list_item_marker.new(checked)`, `md_alert.new(type)`, and
+the footnote definition and reference `new(label)` constructors.
+Their public properties use the same snake-case convention as core nodes.
+Table cell alignment accepts and returns `:left`, `:center`, `:right`, or
+`_unset`; other values are rejected.
+
 Load the `sw_markdown` Magik module to read and write files:
 
 - `md_markdown.read_document_file(filename)` reads a UTF-8 text file and returns an `md_document`.
 - `md_markdown.write_document_file(filename, document)` renders an `md_document` and writes UTF-8 text.
 
-The module requires the `com.fvh.sw.markdown.markdown` Java bundle, which provides the parser, document, and renderer exemplars.
+The module requires the `com.fvh.sw.markdown.markdown` Java bundle, which provides
+the parser, document, and renderer exemplars. Its CommonMark, GitHub extension,
+and autolink dependency bundles must also be available in the product's `libs`
+directory for OSGi resolution.
 
 ## Magik unit tests
 
@@ -67,13 +86,12 @@ for automated test discovery.
 
 The tests independently check reading and writing, then verify a round trip
 using node types, block order, heading levels 1 and 6, and literal text.
-They include UTF-8 text and input without a final newline. Each test uses a
-temporary file and closes streams before removing it, including on failure.
+They include UTF-8 text and input without a final newline, plus GitHub extension
+properties and parsing/rendering. File tests close streams before removing
+their temporary files, including on failure.
 
 
 # building the Java product
-- Run `build.bat` in `sw_markdown_prd\java\markdown` to build the JAR and copy it and the CommonMark JAR into `sw_markdown_prd\libs`.
-- Keep the trailing `*` in the bundle plugin's `Import-Package` instruction so required Java package imports are also detected automatically.
 - Install the exact java version required for the Smallworld product you are planning to support
     - Update the maven.compiler.source and target accordingly
 - Make sure JAVA_HOME is set and java is executable for the prompt
@@ -83,3 +101,5 @@ temporary file and closes streams before removing it, including on failure.
 '''mvn install:install-file -Dfile=C:\Applications\Smallworld\5.3.6.1\electric_office\core\libs\com.gesmallworld.magik.interop-5.3.6.1-80.jar -DgroupId=sw.magik.local -DartifactId=interop -Dversion=5.3.6.1-80 -Dpackaging=jar'''
 - Install the Smallworld common java file in the local maven repository. As example:
 '''mvn install:install-file -Dfile=C:\Applications\Smallworld\5.3.6.1\electric_office\core\libs\com.gesmallworld.magik.commons-5.3.6.1-80.jar -DgroupId=sw.magik.local -DartifactId=commons -Dversion=5.3.6.1-80 -Dpackaging=jar'''
+- Keep the trailing `*` in the bundle plugin's `Import-Package` instruction so required Java package imports are also detected automatically.
+- Run `build.bat` in `sw_markdown_prd\java\markdown` to build the JAR and copy it and the CommonMark and autolink runtime dependency JARs into `sw_markdown_prd\libs`.
