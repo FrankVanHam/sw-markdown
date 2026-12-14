@@ -48,13 +48,42 @@ public class MDDocumentTest {
 
     @Test
     public void appendChildRejectsInvalidValues() {
-        MDDocument document = MDDocument._new(null);
-        for (Object value : new Object[] { null, "not a node" }) {
-            try {
-                document.appendChild(value);
-                fail("Expected an invalid child to be rejected");
-            } catch (IllegalArgumentException expected) {
-                assertNull(document.getNode().getFirstChild());
+        for (MDNode parent : new MDNode[] {
+                MDDocument._new(null), MDHeading._new(null), MDText.initialiseExemplar() }) {
+            for (Object value : new Object[] { null, "not a node" }) {
+                try {
+                    parent.appendChild(value);
+                    fail("Expected an invalid child to be rejected");
+                } catch (IllegalArgumentException expected) {
+                    assertNull(parent.getNode().getFirstChild());
+                }
+            }
+        }
+    }
+
+    @Test
+    public void appendChildIsInheritedByAllWrappers() {
+        MDDocument previousParent = MDDocument._new(null);
+        for (MDNode parent : new MDNode[] {
+                MDDocument._new(null), MDHeading._new(null), MDText.initialiseExemplar() }) {
+            MDText child = new MDText(new Text("Child"));
+            previousParent.appendChild(child);
+
+            parent.appendChild(child);
+
+            assertNull(previousParent.getNode().getFirstChild());
+            assertSame(child.getNode(), parent.getNode().getFirstChild());
+            assertSame(parent.getNode(), child.getNode().getParent());
+
+            for (MDNode invalid : new MDNode[] { child, parent }) {
+                try {
+                    child.appendChild(invalid);
+                    fail("Expected a cycle to be rejected");
+                } catch (IllegalArgumentException expected) {
+                    assertSame(child.getNode(), parent.getNode().getFirstChild());
+                    assertSame(parent.getNode(), child.getNode().getParent());
+                    assertNull(child.getNode().getFirstChild());
+                }
             }
         }
     }

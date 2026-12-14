@@ -5,10 +5,9 @@ import com.gesmallworld.magik.commons.interop.annotations.MagikExemplar;
 import com.gesmallworld.magik.commons.interop.annotations.MagikMethod;
 import com.gesmallworld.magik.commons.interop.annotations.Name;
 import org.commonmark.node.Document;
-import org.commonmark.node.Node;
 
 @MagikExemplar(@Name("md_document"))
-public class MDDocument implements MDNode {
+public class MDDocument extends MDNode {
     private final Document _document;
 
     public MDDocument(Document document) {
@@ -30,17 +29,69 @@ public class MDDocument implements MDNode {
         return initialiseExemplar();
     }
 
+    @Override
+    @MagikMethod("get_next()")
+    public final MDNode getNext() {
+        return super.getNext();
+    }
+
+    @Override
+    @MagikMethod("get_previous()")
+    public final MDNode getPrevious() {
+        return super.getPrevious();
+    }
+
+    @Override
+    @MagikMethod("get_first_child()")
+    public final MDNode getFirstChild() {
+        return super.getFirstChild();
+    }
+
+    @Override
+    @MagikMethod("get_last_child()")
+    public final MDNode getLastChild() {
+        return super.getLastChild();
+    }
+
+    @Override
+    @MagikMethod("get_parent()")
+    public final MDNode getParent() {
+        return super.getParent();
+    }
+
+    @Override
+    @MagikMethod("to_string()")
+    public final Object toNodeString() {
+        return super.toNodeString();
+    }
+
+    @Override
     @MagikMethod("append_child()")
     public final void appendChild(Object child) {
-        if (!(child instanceof MDNode)) {
-            throw new IllegalArgumentException("Child must be a Markdown node");
-        }
-        Node node = ((MDNode) child).getNode();
-        for (Node ancestor = _document; ancestor != null; ancestor = ancestor.getParent()) {
-            if (ancestor == node) {
-                throw new IllegalArgumentException("Cannot append a node to itself or its descendant");
-            }
-        }
-        _document.appendChild(node);
+        super.appendChild(child);
+    }
+
+    @Override
+    @MagikMethod("prepend_child()")
+    public final void prependChild(Object child) {
+        super.prependChild(child);
+    }
+
+    @Override
+    @MagikMethod("unlink()")
+    public final void unlink() {
+        super.unlink();
+    }
+
+    @Override
+    @MagikMethod("insert_after()")
+    public final void insertAfter(Object sibling) {
+        super.insertAfter(sibling);
+    }
+
+    @Override
+    @MagikMethod("insert_before()")
+    public final void insertBefore(Object sibling) {
+        super.insertBefore(sibling);
     }
 }
